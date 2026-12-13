@@ -19,7 +19,7 @@
 import {LANG} from './shell/i18n.js';
 import {productionLink, provinceByCode, hasPoint, stationLink, typeParam, SCHOOL_SITE} from './model.js';
 import {areaWord} from './areas.js';
-import {cueMarkup} from './cues.js';
+import {cueMarkup, CUE_PATHS} from './cues.js';
 import {actionBar} from './ask.js';
 
 const NUMBER = new Intl.NumberFormat('th-TH', {maximumFractionDigits: 0});
@@ -119,7 +119,7 @@ const EVENT_PIC = ['moved', 'opened', 'opened', 'service'];
  */
 export function provenance(ctx = {}, boundary = '', {rail = false, terrain = false, events = false, site = null} = {}) {
   const meta = ctx.meta || {};
-  const sources = ['CityMETER Government Officer', events ? 'ประกาศของหน่วยงาน 2567–2569' : '',
+  const sources = ['CityMETER Government Officer', events ? `ประกาศของหน่วยงาน ${ctx.eventYears || yearsText([])}`.trim() : '',
     rail ? `CityMETER Transit ${thaiDate(meta.context?.rail?.asOf || '')}`.trim() : '',
     terrain ? `SRTM 30 ม. (2543)${ctx.osmDate ? ` · OSM ${thaiDate(ctx.osmDate)}` : ''}` : '',
     site ? `บริเวณ ${site.via ? `CityMETER ${site.via} · ` : ''}${site.source || 'งานวิจัย'} ${thaiDate(site.on || '')} ${site.credit || ''}`.replace(/\s+/g, ' ').trim() : ''].filter(Boolean);
@@ -203,11 +203,57 @@ function stationRanking(list, unit, {title = 'สถานีที่มีห�
 /** "x จาก y แห่ง ห่างสถานีที่เปิดแล้วไม่เกิน 500 ม." — the title and accessible text of a rail share. */
 const railDetail = (s, unit) => `${num(s.within)} จาก ${num(s.base)} ${unit.one} ห่างสถานีรถไฟฟ้าที่เปิดแล้วไม่เกิน 500 ม. (ระยะตรง)`;
 
+/** The years (Buddhist Era) a set of events spans: “2566–2569”, one year alone, '' for none. */
+export function yearsText(events = []) {
+  const years = events.map(e => +String(e.date || '').slice(0, 4)).filter(Number.isFinite).filter(Boolean);
+  if (!years.length) return '';
+  const a = Math.min(...years) + 543, b = Math.max(...years) + 543;
+  return a === b ? `${a}` : `${a}–${b}`;
+}
+
+/** Each kind of event (data/offices.json eventKinds) by its shape; one neutral colour, never a hue per kind. */
+export const EVENT_SHAPES = Object.freeze(['circle', 'square', 'triangle', 'diamond']);
+const shapeSvg = kind => `<svg class="ev-shape" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="${CUE_PATHS[EVENT_SHAPES[kind] || 'circle']}"/></svg>`;
+const monthIndex = iso => +iso.slice(0, 4) * 12 + (+iso.slice(5, 7)) - 1;
+
+/**
+ * TS-26: the events on a time axis — one mark per event at its month (marks of one month stacked), its kind by shape,
+ * the axis the span of every event in the data (`span`, so a district reads against the whole record), a tick at each
+ * January named by its year, and the count of each kind under it. The list below is the reading of every event with
+ * its announcement; the marks repeat it, so the drawing is hidden from assistive technology. No rate is drawn.
+ */
+export function eventsTimeline(events, span) {
+  if (!events?.length || !span?.from || !span?.to) return '';
+  const i0 = monthIndex(span.from), months = monthIndex(span.to) - i0 + 1;
+  const W = 320, PAD = 7, ROW = 11, step = (W - 2 * PAD) / Math.max(1, months - 1);
+  const stacks = new Map();
+  const marks = [...events].sort((a, b) => a.date.localeCompare(b.date) || a.kind - b.kind).map(e => {
+    const m = Math.min(months - 1, Math.max(0, monthIndex(e.date) - i0)), k = stacks.get(m) || 0;
+    stacks.set(m, k + 1);
+    return {e, m, k};
+  });
+  const top = Math.max(...stacks.values()), H = top * ROW + 4;
+  const x = m => PAD + m * step, pct = m => (x(m) / W) * 100;
+  const shapes = marks.map(({e, m, k}) => `<path class="ev-mark" d="${CUE_PATHS[EVENT_SHAPES[e.kind] || 'circle']}" transform="translate(${(x(m) - 4.5).toFixed(1)} ${(H - 2 - (k + 1) * ROW + 1.5).toFixed(1)}) scale(0.75)"/>`).join('');
+  const first = +span.from.slice(0, 4), last = +span.to.slice(0, 4);
+  const ticks = [];
+  for (let y = first; y <= last; y++) { const m = monthIndex(`${y}-01`) - i0; if (m >= 0 && m < months) ticks.push({y, m}); }
+  // A record of a few months only (one site's projection can keep two events of one July) has no year to read: the list is enough.
+  if (months < 2 || !ticks.length) return '';
+  const year = y => (LANG === 'en' ? `${y}` : `${y + 543}`);
+  const counts = EVENT_SHAPES.map((_, kind) => ({kind, n: events.filter(e => e.kind === kind).length, th: events.find(e => e.kind === kind)?.kindTh || ''})).filter(c => c.n);
+  return `<figure class="ev-timeline"><div class="ev-plot"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false">`
+    + ticks.map(t => `<line class="ev-tick" x1="${x(t.m).toFixed(1)}" x2="${x(t.m).toFixed(1)}" y1="0" y2="${H}"/>`).join('')
+    + `<line class="ev-base" x1="${PAD}" x2="${W - PAD}" y1="${H - 0.5}" y2="${H - 0.5}"/>${shapes}</svg>`
+    + `<div class="ev-years" aria-hidden="true">${ticks.map(t => `<span style="left:${pct(t.m).toFixed(1)}%">${year(t.y)}</span>`).join('')}</div></div>`
+    + `<ul class="ev-key">${counts.map(c => `<li>${shapeSvg(c.kind)}<span>${esc(c.th)}</span> <span class="data-number">${num(c.n)}</span></li>`).join('')}</ul></figure>`;
+}
+
 /**
  * Recent moves, new office buildings and new service points (06_RECENT_PROD_GAPS), newest first: the kind, the date
  * the announcement gives with what the date means, the new place, and the announcement itself.
  */
-function eventsSection(events, {limit = 6, title = 'ย้ายและเปิดใหม่ล่าสุด', showProvince = true} = {}) {
+function eventsSection(events, {limit = 6, title = 'ย้ายและเปิดใหม่ล่าสุด', showProvince = true, span = null} = {}) {
   if (!events?.length) return '';
   const top = events.slice(0, limit), rest = events.length - top.length;
   const item = e => {
@@ -219,8 +265,8 @@ function eventsSection(events, {limit = 6, title = 'ย้ายและเป�
       <span class="event-meta"><span title="${esc(e.dateMeaning)}">${pic('date')}${esc(thaiDate(e.date))}</span>${where ? ` · ${esc(where)}` : ''}</span>
       <span class="event-links">${[evidence, old].filter(Boolean).join(' · ')}</span></li>`;
   };
-  return `<section class="panel-section"><div class="section-heading">${heading('moved', title)}<span class="hint">${num(events.length)} รายการ · 2567–2569</span></div>
-    <ul class="event-list">${top.map(item).join('')}</ul>${rest ? `<details class="more-events"><summary>อีก ${num(rest)} รายการ</summary><ul class="event-list">${events.slice(limit).map(item).join('')}</ul></details>` : ''}</section>`;
+  return `<section class="panel-section"><div class="section-heading">${heading('moved', title)}<span class="hint">${num(events.length)} รายการ · ${yearsText(events)}</span></div>
+    ${eventsTimeline(events, span)}<ul class="event-list">${top.map(item).join('')}</ul>${rest ? `<details class="more-events"><summary>อีก ${num(rest)} รายการ</summary><ul class="event-list">${events.slice(limit).map(item).join('')}</ul></details>` : ''}</section>`;
 }
 
 /**
@@ -348,7 +394,7 @@ export function renderOverview({insight, summary, overview, focusMode = 'auto', 
   const mix = overview.count ? `<section class="panel-section"><div class="section-heading">${heading('segment', groupWord(unit))}<span class="hint">${esc(unit.one)}</span></div>${groupBars(overview.mix.byGroup, unit)}</section>` : '';
   const types = overview.types.length && !typeCard ? `<section class="panel-section"><div class="section-heading">${heading('type', `ประเภทที่มี${unit.subject}มากที่สุด`)}<span class="hint"><button type="button" class="link-button" data-action="open-charts" data-value="types">ดูทุกประเภท</button></span></div>${typeChips(overview.types, unit)}</section>` : '';
   const rail = stationRanking(stations, unit, {title: `สถานีที่มี${unit.subject}รอบ ๆ มากที่สุด`});
-  const events = eventsSection(overview.events, {showProvince: !province});
+  const events = eventsSection(overview.events, {showProvince: !province, span: overview.eventSpan});
   return `${typeCard}${aha}${metrics}${provinceList}${ranking}${mix}${types}${events}${rail}${datasetSection(groups, group)}${typeCard ? '' : actionBar({kind: 'overview', province: province ? provinceName(province) : ''})}${provenance(ctx, scopeText, {rail: Boolean(rail || insight.rail?.focus?.within), events: Boolean(events)})}`;
 }
 
@@ -389,7 +435,7 @@ export function renderArea(p, classOf, ctx = {}) {
     </section>
 `;
   const boundary = `${place} ${prov}`;
-  const events = eventsSection(p.events, {title: `ย้ายและเปิดใหม่ใน${place}`, showProvince: false});
+  const events = eventsSection(p.events, {title: `ย้ายและเปิดใหม่ใน${place}`, showProvince: false, span: p.eventSpan});
   if (!p.count) return `${head}${events}${provenance(ctx, boundary, {events: Boolean(events)})}`;
   return `${head}    <section class="panel-section"><div class="section-heading">${heading('segment', groupWord(unit))}<span class="hint">${esc(unit.one)}</span></div>${groupBars(p.byGroup, unit)}</section>
     <section class="panel-section"><div class="section-heading">${heading('type', 'ประเภท')}<span class="hint">${esc(unit.one)}</span></div>${typeChips(p.types, unit)}</section>

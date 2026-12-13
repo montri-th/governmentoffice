@@ -329,7 +329,6 @@ export default {
     'ย้ายและเปิดใหม่': 'Moves and openings',
     'ย้ายและเปิดใหม่ล่าสุด': 'Latest moves and openings',
     'สำนักงานที่ย้ายที่ตั้ง เปิดอาคารใหม่ หรือเปิดจุดบริการ พร้อมวันที่และประกาศของหน่วยงาน': 'Offices that moved, opened a new building or opened a service point, with the date and the office’s announcement',
-    'ประกาศของหน่วยงาน 2567–2569': 'Office announcements 2024–2026',
     'ผังโครงการ': 'Site plan',
     // Chart tray and table
     'เปรียบเทียบพื้นที่': 'Compare areas',
@@ -540,7 +539,8 @@ export default {
     [/^เลือก (.+)$/, (m, t) => `Select ${t.part(m[1]) ?? t.name(m[1])}`],
     [/^ของ(.+)$/, (m, t) => { const p = t.known(m[1]); return p ? `of ${p}` : null; }],
     [/^((?:เขต|อำเภอ)\S+) (\S+)$/, (m, t) => { const a = t.known(m[1]), b = t.known(m[2]); return a && b ? `${a}, ${b}` : null; }],
-    [/^(.+) ([\d,]+)$/, (m, t) => { const x = SPLIT.test(m[1]) || /^[\d,]+ /.test(m[1]) ? null : t.part(m[1]); return x == null ? null : `${x} ${m[2]}`; }],
+    // A Buddhist-era year after a Thai month (“CityMETER Transit 31 ต.ค. 2569”) is a date, read by the date patterns below.
+    [/^(.+) ([\d,]+)$/, (m, t) => { const x = SPLIT.test(m[1]) || /^[\d,]+ /.test(m[1]) || (/^25\d\d$/.test(m[2]) && /(?:ม\.ค\.|ก\.พ\.|มี\.ค\.|เม\.ย\.|พ\.ค\.|มิ\.ย\.|ก\.ค\.|ส\.ค\.|ก\.ย\.|ต\.ค\.|พ\.ย\.|ธ\.ค\.)$/.test(m[1])) ? null : t.part(m[1]); return x == null ? null : `${x} ${m[2]}`; }],
     [/^(.+) รอบ ([\d,.]+) (กม\.|ม\.)$/, (m, t) => { const x = m[1] === 'ทุกหมวด' ? 'All categories' : t.part(m[1]); return x == null ? null : `${x} within ${m[2]} ${m[3] === 'กม.' ? 'km' : 'm'}`; }],
     [/^ทุกหมวดรอบ ([\d,.]+) (กม\.|ม\.)$/, (m) => `All categories within ${m[1]} ${m[2] === 'กม.' ? 'km' : 'm'}`],
     [/^(หน่วยงานและสถานที่|หน่วยงาน|สถานที่)รอบสถานี(.+) ([\d,]+) ม\.$/, (m, t) => `${SUBJECTS[m[1]].replace(/^./, c => c.toUpperCase())} within ${m[3]} m of ${t.name(`สถานี${m[2]}`)}`],
@@ -580,7 +580,9 @@ export default {
     [re(`${N} ${AREA}นี้`), (m) => (m[1] === '1' ? 'this district' : `these ${m[1]} districts`)],
     [re(`${N} ประเภท`), (m, t) => `${m[1]} ${t.plural(m[1], 'type', 'types')}`],
     [re(`${N} หมวด`), (m, t) => `${m[1]} ${t.plural(m[1], 'category', 'categories')}`],
-    [re(`${N} รายการ · 2567–2569`), (m, t) => `${m[1]} ${t.plural(m[1], 'entry', 'entries')} · 2024–2026`],
+    // TS-26: the years come from the events shown (Buddhist Era on a Thai page, Christian era here)
+    [re(`${N} รายการ · (\\d{4})(?:–(\\d{4}))?`), (m, t) => `${m[1]} ${t.plural(m[1], 'entry', 'entries')} · ${m[2] - 543}${m[3] ? `–${m[3] - 543}` : ''}`],
+    [re('ประกาศของหน่วยงาน (\\d{4})(?:–(\\d{4}))?'), (m) => `Office announcements ${m[1] - 543}${m[2] ? `–${m[2] - 543}` : ''}`],
     [re(`${N} จาก ${N} ${U} ห่างสถานีรถไฟฟ้าที่เปิดแล้วไม่เกิน ${N} ม\\. \\(ระยะตรง\\)`), (m, t) => `${m[1]} of ${unitOf(t, m[2], m[3])} within ${m[4]} m of an open rail station (straight line)`],
     [re(`${N} จาก ${N} ${U}ของ(.+)`), (m, t) => `${m[1]} of ${unitOf(t, m[2], m[3])} in ${t.name(m[4])}`],
     [re(`${N} จาก ${N} ${U}`), (m, t) => `${m[1]} of ${unitOf(t, m[2], m[3])}`],

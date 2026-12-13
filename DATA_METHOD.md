@@ -22,7 +22,7 @@ points of one office as one row.
 - **ใกล้รถไฟฟ้า** = ห่างจุดอ้างอิงของสถานีที่เปิดแล้วไม่เกิน 500 ม. เป็นระยะตรง ไม่ใช่ระยะเดิน เวลาเดินทาง หรือเขตพื้นที่บริการ (ตัวตั้งและตัวหารอยู่ในคำอธิบายของแต่ละแท่ง)
 - **บริการรัฐที่ใกล้ที่สุด** = หน่วยงานของ 5 บริการ (ที่ว่าการอำเภอ · สำนักงานท้องถิ่น · สถานีตำรวจ · สถานีดับเพลิง · ศาล) ที่จุดใกล้ที่สุดในระยะตรง 30 กม. แสดงเฉพาะบริการที่ production มีประเภทนั้นในจังหวัดของจุด (production ไม่มีที่ว่าการอำเภอ สำนักงานท้องถิ่น และศาลแบบระบุประเภทในกรุงเทพมหานคร จึงไม่แสดงสามช่องนั้นในกรุงเทพฯ) ไม่ใช่เขตอำนาจ เขตพื้นที่บริการ หรือหน่วยงานที่ต้องติดต่อ
 - **หน่วยงานรอบ ๆ** = หน่วยงานหมวดเดียวกันในระยะตรง 2 กม. เรียงใกล้ก่อน และจำนวนทุกหมวดในระยะเดียวกัน
-- **ย้ายและเปิดใหม่** = เหตุการณ์ 2567–2569 ที่ทีมวิจัยพบว่า production ยังไม่มีที่ตั้งใหม่: ย้ายที่ตั้ง · เปิดอาคารสำนักงานใหม่ · เปิดสำนักงานใหม่ · เปิดจุดบริการ พร้อมวันที่ตามประกาศ ความหมายของวันที่ และลิงก์ประกาศ “จุดเดิมใน CityMETER” = แถวของ production ที่ชีตระบุว่าเหตุการณ์นั้นแทน
+- **ย้ายและเปิดใหม่** = เหตุการณ์ที่ทีมวิจัยพบว่า production ยังไม่มีที่ตั้งใหม่ (ปีของเหตุการณ์อ่านจากข้อมูล: ธ.ค. 2566 – ต.ค. 2569 ในชุดที่อ่าน 97 รายการ): ย้ายที่ตั้ง · เปิดอาคารสำนักงานใหม่ · เปิดสำนักงานใหม่ · เปิดจุดบริการ พร้อมวันที่ตามประกาศ ความหมายของวันที่ และลิงก์ประกาศ “จุดเดิมใน CityMETER” = แถวของ production ที่ชีตระบุว่าเหตุการณ์นั้นแทน
 - **อาคาร** = อาคารบนแผนที่ (CityMETER Building V4 หรือ OpenStreetMap ตามพื้นที่) ความสูง “สูงราว” เป็นค่าประมาณของชุดข้อมูล “หน่วยงานในอาคารนี้” = หมุดของหน่วยงานอยู่ในขอบอาคาร หมุดคือจุดของ production ไม่ใช่ทางเข้าหรือขอบเขตที่ดิน
 - **อาคารใกล้หมุด** = เมื่อหมุดไม่อยู่ในขอบอาคารใด มุมมองอาคาร 3 มิติเปิดที่อาคารบนแผนที่ที่ใกล้หมุดที่สุดภายใน 300 ม. (ไม่มีก็ขยายเป็น 800 ม.) โดยมีหมุดในภาพ เป็นการเลือกมุมกล้องเท่านั้น
 - **ทั้งบริเวณ N อาคาร** = อาคารบนแผนที่ทุกหลังในบริเวณของหน่วยงาน ตามกรอบพื้นที่ใน OpenStreetMap ที่ตรงทั้งที่ตั้ง ชื่อ ประเภท และเลขหน่วยของหน่วยงาน (ห่างหมุดไม่เกิน 600 ม.) แผนที่ระบายทุกหลังและหันกล้องให้เห็นทั้งบริเวณพร้อมหมุด (“อาคารในบริเวณหน่วยงาน”) เป็นการจัดกลุ่มอาคารเพื่อดูบนแผนที่ ไม่ใช่โฉนด เนื้อที่ หรือกรรมสิทธิ์ · กรอบพื้นที่ © OpenStreetMap contributors (ODbL)
@@ -146,6 +146,24 @@ the province's whole total, with numerator and denominator; the rail comparison 
 rows with a point) is shown only when something is near an operating station; the outside finding is the district(s)
 with the most outside that province (`js/area-insight.js`). The nearest services (`js/profile-model.js#SERVICES`) and
 the offices round an office read every loaded row, so they do not move with the filters.
+
+### 9a. Moves and openings on a time axis (0.9.0, time-series plan TS-26)
+
+- **What is drawn:** one mark per event of `06_RECENT_PROD_GAPS` at the month of its date, marks of one month
+  stacked; the kind by shape (ย้ายที่ตั้ง circle · เปิดอาคารสำนักงานใหม่ square · เปิดสำนักงานใหม่ triangle ·
+  เปิดจุดบริการ diamond) in one neutral colour; a tick at each January named by its year; the count of each kind
+  under the axis. The axis is the first and the last month of every event in the data (December 2566 – October 2569
+  in the build read), so a district reads against the whole record. The list under it keeps every event with its
+  date, what the date means and the agency's announcement (all 97 carry one).
+  A record whose span holds no January (one or a few months of one year) draws no axis: there is no year to
+  read, so the list stands alone.
+- **What it is not:** a count of every move or opening of the government. The events were collected by the research
+  team from agencies' news and announcements, so a month without a mark is a month the research found nothing, not a
+  measured zero; the page draws no rate, no total per period and no direction, and says none of this on screen (the
+  owner's rule of no caveat on screen, carried from CityMETER · Hotel): the provenance names the source
+  (“ประกาศของหน่วยงาน” with the years of the record) and this section holds the limit.
+- **Years in words:** the hint (“97 รายการ · 2566–2569”) and the provenance take the years from the events
+  (`yearsText`, `ctx.eventYears`); 0.8.x wrote 2567–2569 although the record holds one event of 21 December 2566.
 
 ## 10. Map: symbols, names, terrain, buildings
 
