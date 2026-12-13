@@ -442,6 +442,8 @@ export function renderStation(p, ctx = {}) {
 
 /** Where a drawn building's outline and height come from (the Hotel rule of 2026-11-01, point 3: per อปท./เขต). */
 export const BUILDING_SOURCE_TH = Object.freeze({osm: 'OpenStreetMap', cm: 'CityMETER Building V4'});
+/** D35 (2026-12-13): an OpenStreetMap building whose own height is OpenMapTiles' default takes the CityMETER Building V4 height of the same building. */
+export const HEIGHT_FROM_CM_TH = 'ความสูงประมาณจากแบบจำลองของ CityMETER Building V4';
 
 export function renderBuilding(b, ctx = {}) {
   if (!b) return '';
@@ -450,7 +452,7 @@ export function renderBuilding(b, ctx = {}) {
   const source = BUILDING_SOURCE_TH[b.kind] || BUILDING_SOURCE_TH.osm;
   // “สูงราว”: a CityMETER height is the dataset's model estimate, an OSM height a tag or the schema's default; the
   // source is named in the title and in the provenance line.
-  const height = b.height != null ? `<span title="ความสูงจาก ${esc(source)}">สูงราว ${num(Math.round(b.height))} ม.</span>` : '';
+  const height = b.height != null ? `<span title="${b.heightFrom === 'osm-cm' ? HEIGHT_FROM_CM_TH : `ความสูงจาก ${esc(source)}`}">สูงราว ${num(Math.round(b.height))} ม.</span>` : '';
   const withPoint = b.rows.find(hasPoint);
   return `<section class="detail-head building">
       <button type="button" class="btn quiet back" data-action="back">กลับ</button>
