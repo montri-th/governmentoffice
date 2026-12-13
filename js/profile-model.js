@@ -59,11 +59,17 @@ export function eventsOf(events = [], {province = '', area = ''} = {}) {
   return events.filter(e => (!province || e.province === province) && (!area || e.district === area));
 }
 
+/** TS-26: the first and the last month of every event the data holds ({from, to} as yyyy-mm), the timeline's axis. */
+export function eventSpan(events = []) {
+  const months = events.map(e => String(e.date || '').slice(0, 7)).filter(m => /^\d{4}-\d{2}$/.test(m)).sort();
+  return months.length ? {from: months[0], to: months[months.length - 1]} : null;
+}
+
 export function buildOverview(scopeRows, index, {province = '', groups = [], metric = DEFAULT_METRIC, events = []} = {}) {
   return {ranking: rankAreas(scopeRows, index, {province, metric}), types: typesIn(scopeRows, 12, metric), unplaced: unplacedOf(scopeRows),
     mix: mixOf(scopeRows, groups), count: scopeRows.length, offices: officesIn(scopeRows), staff: sum(scopeRows, 'staff'),
     staffUnknown: scopeRows.filter(staffUnknown).length, rail: railShare(scopeRows, metric),
-    events: eventsOf(events, {province})};
+    events: eventsOf(events, {province}), eventSpan: eventSpan(events)};
 }
 
 /**
@@ -103,7 +109,7 @@ export function buildAreaProfile(scopeRows, areaId, index, groups, {metric = DEF
     rankProvince: posProvince >= 0 && value > 0 ? posProvince + 1 : null, rankProvinceOf: inProvince.filter(a => a.value > 0).length,
     provinceValue, share: provinceValue ? (value / provinceValue) * 100 : null,
     points: mine.filter(hasPoint).length, ...mixOf(mine, groups), types: typesIn(mine, 12, metric),
-    rail: railShare(mine, metric), stations: stationsOf(mine, metric), events: eventsOf(events, {area: areaId}),
+    rail: railShare(mine, metric), stations: stationsOf(mine, metric), events: eventsOf(events, {area: areaId}), eventSpan: eventSpan(events),
     rows: [...mine].sort(listOrder),
   };
 }

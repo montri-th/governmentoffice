@@ -65,7 +65,7 @@ import {installAreaLayers, installAreaLabels, buildAreaModel, setFillSwitchZoom,
 import {installProvinceLayers, buildProvinceModel, PROVINCE_FILL_MAX_ZOOM, PROVINCE_LABEL_MAX_ZOOM} from './provinces.js';
 import {createFrameStore, provinceLocator} from './frames.js';
 import {buildOverview, buildAreaProfile, buildOfficeDetail, buildBuildingProfile, buildTypeProfile, buildStationProfile, stationsOf, listOrder, STATION_RADIUS_M} from './profile-model.js';
-import {renderOverview, renderArea, renderBuilding, renderOffice, renderStation, renderTypeCard, renderFilterChips, terrainChipsHTML, subLine, esc, num, pct, words, meters, staffText} from './panel.js';
+import {renderOverview, renderArea, renderBuilding, renderOffice, renderStation, renderTypeCard, renderFilterChips, terrainChipsHTML, subLine, esc, num, pct, words, meters, staffText, yearsText} from './panel.js';
 import {installStationLayer} from './stations.js';
 import {joinBuildings, buildingsAtPoints} from './shell/building-join.js';
 import {chooseBuilding, streetViewOf, normaliseName} from './office-building.js';
@@ -369,7 +369,7 @@ const countClassOf = a => state.areaModel?.byId.get(a.id)?.fill || 'var(--scale-
 function panelCtx() {
   const f = values();
   const osm = /planet\/(\d{4})(\d{2})(\d{2})_/.exec(state.tileTemplate || '');
-  return {meta: state.data.meta || {}, unit: unit(), index: state.index, groups: state.data.groups, filtered: narrowing(f), osmDate: osm ? `${osm[1]}-${osm[2]}-${osm[3]}` : ''};
+  return {meta: state.data.meta || {}, unit: unit(), index: state.index, groups: state.data.groups, filtered: narrowing(f), osmDate: osm ? `${osm[1]}-${osm[2]}-${osm[3]}` : '', eventYears: yearsText(state.data.events)};
 }
 
 /** Rows for the province frames: current filters WITHOUT the province filter, so every frame keeps its own count. */

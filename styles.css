@@ -761,6 +761,18 @@ td.num, th.num { text-align: right; }
 .terrain-chips .fact-chip .pictogram { color: var(--text-secondary); }
 
 /* 10. Government Office 0.1.0 — recent moves and openings, the nearest services, groups loaded on demand. ---- */
+/* TS-26: the events on a time axis — one neutral colour, the kind by shape (a mark of the chart, not a target). */
+.ev-timeline { margin: 6px 0 10px; display: grid; gap: 6px; }
+.ev-plot { position: relative; padding-bottom: 20px; }
+.ev-plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ev-mark { fill: var(--text-secondary); }
+.ev-tick { stroke: var(--border-hairline); stroke-width: 1; }
+.ev-base { stroke: var(--border-default); stroke-width: 1; }
+.ev-years { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; }
+.ev-years span { position: absolute; transform: translateX(-50%); font: 400 12px/18px var(--font-mono); color: var(--text-secondary); white-space: nowrap; }
+.ev-key { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--text-secondary); }
+.ev-key li { display: inline-flex; align-items: center; gap: 5px; }
+.ev-shape { width: 12px; height: 12px; fill: var(--text-secondary); flex: none; }
 .event-list { list-style: none; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--border-hairline); }
 .event-row { display: grid; gap: 2px; padding: 8px 2px; border-bottom: 1px solid var(--border-hairline); font-size: 13px; line-height: 1.5; }
 .event-row strong { font-weight: 600; overflow-wrap: anywhere; }
