@@ -129,7 +129,7 @@ export function buildBuildingProfile(sel, index, groups) {
   const rows = [...sel.rows].sort(listOrder);
   const area = index.byId.get(rows[0].area) || null;
   const areaIds = [...new Set(rows.map(r => r.area))];
-  return {key: sel.key, kind: sel.kind || 'osm', rows, count: rows.length, offices: officesIn(rows), staff: sum(rows, 'staff'), staffUnknown: rows.filter(staffUnknown).length,
+  return {key: sel.key, kind: sel.kind || 'osm', heightFrom: sel.heightFrom || '', rows, count: rows.length, offices: officesIn(rows), staff: sum(rows, 'staff'), staffUnknown: rows.filter(staffUnknown).length,
     area, areaCount: areaIds.length, words: levelWords(rows[0].province), height: Number.isFinite(sel.height) ? sel.height : null,
     types: typesIn(rows, 6), ...mixOf(rows, groups)};
 }
