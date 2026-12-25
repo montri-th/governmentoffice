@@ -1,0 +1,12 @@
+{
+ "schema": "citymeter-freshness/1",
+ "demo": "governmentoffice",
+ "builtOn": "2026-12-26",
+ "sources": [
+  {"id": "office-points", "th": "จุดหน่วยงานรัฐ · ทะเบียนวิจัย CityMETER", "en": "Government offices · CityMETER research register", "cycle": "round", "newest": "2026-11-06", "readOn": "2026-11-06", "lateAfterDays": 365, "lane": "B", "uses": ["count", "map", "answer", "ranking"], "from": {"newest": "data/offices.json#meta.checkedOn", "readOn": "data/offices.json#meta.readOn", "cycle": "DATA_METHOD.md: “Research sheet “CityMETER Government Office”"}},
+  {"id": "personnel", "th": "บุคลากรที่ CityMETER บันทึกรายสำนักงาน แหล่งไม่ระบุช่วงเวลา", "en": "Staff CityMETER records per office; the source states no period", "cycle": "unknown", "newest": null, "readOn": "2026-11-06", "lateAfterDays": null, "lane": "A", "uses": ["count"], "from": {"readOn": "data/offices.json#meta.readOn"}},
+  {"id": "announcements", "th": "ประกาศย้ายหรือเปิดสำนักงานของหน่วยงาน", "en": "Notices of offices that moved or opened", "cycle": "event", "newest": "2026-10-20", "readOn": "2026-11-06", "lateAfterDays": null, "lane": "B", "uses": ["event-list"], "from": {"newest": "data/offices.json#events[*].date|max", "readOn": "data/offices.json#meta.readOn", "cycle": "hub:docs/time-series/plan.json: “เหตุการณ์พร้อมวันที่และหลักฐาน”"}},
+  {"id": "rail-stations", "th": "สถานีรถไฟฟ้า · CityMETER Transit", "en": "Rail stations · CityMETER Transit", "cycle": "round", "newest": "2026-10-31", "readOn": null, "lateAfterDays": 365, "lane": "B", "uses": ["aha-rail", "rail-compare", "action=select-station"], "from": {"newest": "data/offices.json#meta.context.rail.asOf", "cycle": "DATA_METHOD.md: “transit-data-”"}}
+ ],
+ "noFigures": {"data/area-index.json": "outlines and names of areas and lines", "data/provinces.geojson": "outlines and names of areas and lines", "data/sites.json": "shapes of buildings and grounds"}
+}

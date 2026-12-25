@@ -115,6 +115,17 @@ Rows and Σ officer per production district × category of `05_PRODUCTION_ROWS` 
 info lv0 read the same day: 9,046 district × category cells, 0 mismatches; production's country total is 440,005
 points, the sheet's 440,005 rows and this dataset's 440,005 rows (`meta.reconciliation`, with the response's receipt).
 
+## 6s. Subdistricts (แขวง/ตำบล)
+
+A district opens into its subdistricts: `at=BKK/S/103902`. The codes, the names and the outlines are those CityMETER · Administrative Area publishes (`../administrativearea/data/subdistricts/<CODE>.json`, format `citymeter-subdistricts/1`), read by relative URL one province at a time and never copied here. They are frames for navigation and counting, not an official boundary certificate.
+
+- **Where a record stands.** A record stands where its own point stands; one whose point lies in another district than the one it is counted in stays with its district. Nothing is placed by the name of a place or by an address, and no record is moved to another district.
+- **This release.** 439,973 of 440,005 points stand in a subdistrict (100.0%). The others: 1 lie outside every outline of their province; 31 have a point in another district than the one they are counted in.
+- **The sum.** The subdistricts of a district plus “ไม่ระบุแขวง/ตำบล” are the figure the page shows for the district, in each measure the level opens for (`tests/sublevel.test.js`).
+- **Not known is not zero.** A subdistrict without a record reads as none only when every record of the district has a place; otherwise it is hatched, because one of them may stand there. Records whose value nobody recorded add nothing and are named apart.
+- **Measures.** It opens for both measures, places and recorded personnel.
+- **Colours and figures.** The page's own scale over the subdistricts of the open district (`js/sublevel.js` gives `buildAreaModel` and the district panel an index of subdistricts). No figure per square kilometre.
+
 ## 7. Groups, types and agencies
 
 Groups present production's 13 categories and the points without one (`js/cues.js#GROUP_SERIES`, DATAVIZ-05 series +
