@@ -42,6 +42,12 @@ const count = (one, many) => (el, t) => t.plural(el.previousElementSibling?.text
 
 export default {
   exact: {
+    'อาคาร CityMETER Building V4': 'CityMETER Building V4 buildings',
+    'กรอบพื้นที่ OpenStreetMap': 'OpenStreetMap outline',
+    'บริเวณ': 'Compound',
+    'ทั้งบริเวณ': 'Whole compound',
+    'อาคาร:': 'Buildings:',
+    '| อาคาร:': '| Buildings:',
     // Page and header
     'หน่วยงานรัฐกระจุกอยู่ตรงไหน และรอบแปลงมีบริการรัฐอะไรใกล้ที่สุด': 'Where are government offices concentrated, and which public services are nearest a site?',
     'หน่วยงานรัฐกระจุกอยู่ตรงไหน และรอบแปลงมีบริการรัฐอะไรใกล้ที่สุด — แผนที่ 3 มิติของทุกจุดในชุดข้อมูลหน่วยงานรัฐของ CityMETER ทั่วประเทศ รายเขต/อำเภอ หมวด ประเภท บุคลากรที่บันทึก และสำนักงานที่ย้ายหรือเปิดใหม่': 'Where are government offices concentrated, and which public services are nearest a site? A 3D map of every point of the CityMETER government office dataset nationwide, by district, category and type, with recorded staff and offices that moved or opened',
@@ -527,6 +533,7 @@ export default {
     }],
   ],
   patterns: [
+    [/^([\d,]+) อาคาร$/, m => `${m[1]} ${m[1] === '1' ? 'building' : 'buildings'}`],
     // Options and chips with a count: “ตำรวจ (6,548)”, “ทน. (32)”
     [/^(.+) \(([\d,]+)\)$/, (m, t) => { const x = SPLIT.test(m[1]) ? null : t.part(m[1]); return x == null ? null : `${x} (${m[2]})`; }],
     // A type option: “… — 22 แห่ง (ดูเฉพาะประเภทนี้)” (translate() splits on ‘ — ’ and ‘ · ’; this is the last part)
