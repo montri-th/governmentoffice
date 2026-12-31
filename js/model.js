@@ -190,7 +190,7 @@ export function decodeMeta(json) {
  * `dict` = decodeMeta(offices.json); `index` = the area index (js/areas.js#buildAreaIndex): every district code must
  * exist there.
  */
-export function decodeRows(json, dict, index) {
+export function decodeRows(json, dict, index, only = null) {
   const c = json?.cols;
   if (!c || !Array.isArray(c.key)) throw new Error('Invalid government office rows');
   const n = c.key.length, agencies = json.agencies || [], ministries = json.ministries || [], agencyMinistry = json.agencyMinistry || [];
@@ -198,7 +198,7 @@ export function decodeRows(json, dict, index) {
   const evMap = json.rowEvents || {}, shared = json.staffShared || {};
   const rows = [];
   let dropped = 0;
-  for (let i = 0; i < n; i++) {
+  for (const i of only || Array(n).keys()) { // `only`: the rows a part has brought (js/shell/parts.js)
     const k = String(i);
     const area = dict.districts[c.district[i]] || '';
     const a = area ? index?.byId.get(area) : null;
