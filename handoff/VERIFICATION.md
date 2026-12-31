@@ -1,5 +1,7 @@
 # CityMETER Government Office 0.4.0 — verification
 
+**Release 0.9.14 (2026-12-31, cache tag `20261231-r1`):** citymeter-shell 0.11.0: a name typed opens what it means, every view has a short link to send, a place can be kept and set beside another, and the market section says its findings as cards with the people who live round a point. No data file changes. This demo's own tests pass.
+
 Release 0.4.0 (cache tag `20261106-r8`), built 2026-11-06. 0.4.0 answers the owner's requests of 2026-11-06 “ใช้วิธีนี้
 และเพิ่มวิธีตาม skill ใหม่เพิ่มเติม osm-area-site-join และ campus-site-join” and “เรียงลำดับแบบฉลาดนะ เอาแบบ quick win … แค่ให้
 ครอบคลุมทั้งประเทศ”, with the decisions “อนุมัติ ทุกข้อ” · “OK” · “OK” · “ยังไม่ต้อง … เตรียมเชื่อมไว้ละกัน”: an office's site —
