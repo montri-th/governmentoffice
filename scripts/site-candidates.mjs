@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Research helper for office sites (docs/SITES.md; skills campus-site-join and osm-area-site-join, owner 2026-11-06:
-// “ใช้วิธีนี้ และเพิ่มวิธีตาม skill ใหม่เพิ่มเติม”, “ให้สร้างตัวช่วยฝั่งอาคาร OSM … OK”). Ported from montri-th/hotel
+// keep the proposed method; add the new skills for matching OSM areas and campuses, make a helper for OSM buildings). Ported from montri-th/hotel
 // scripts/site-candidates.mjs (commit 177e592). Run from the root of a clone of this repo (Node 20+, no packages). It reads
 // the buildings with the same code the demo map uses (scripts/site-buildings.mjs over js/massing.js, js/shell/mvt.js,
 // js/shell/building-units.js, js/shell/building-join.js), so a point it writes stands inside a building the map draws. It writes

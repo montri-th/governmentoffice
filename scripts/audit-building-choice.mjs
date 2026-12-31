@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 /**
- * Audit of the building the camera turns to for each government office (owner 2026-11-06: “อยากให้พี่หาเคสที่
- * spatial join ผิดให้เจอว่ามีรายการไหนบ้าง มีสาเหตุกี่แบบ”), over the buildings the page draws inside a CityMETER unit:
+ * Audit of the building the camera turns to for each government office (owner 2026-11-06: identify all faulty spatial joins and classify their causes), over the buildings the page draws inside a CityMETER unit:
  * CityMETER Building V4 tiles of the production tile API (the URLs js/shell/building-units.js#cmTileUrl requests), read at
  * z16 round each office (± REACH_M) instead of z14 — the same buildings, a sixteenth of the work for the API.
  *

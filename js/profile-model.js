@@ -169,7 +169,7 @@ export function nearbyOf(row, allRows, {radius = NEARBY_RADIUS_M, limit = NEARBY
 }
 
 /**
- * The services a site is usually checked against (owner question “รอบแปลงมีหน่วยงานอะไร”): for each, the nearest office
+ * The services a site is usually checked against (owner question which government offices are near the plot): for each, the nearest office
  * of those types with a point, straight line, within SERVICE_RADIUS_M; an empty slot says none within reach.
  * A slot applies to a point only in a province where the dataset types that service at all (`province`): production
  * types no district office, local government or court in Bangkok (its district offices and courts are untyped head

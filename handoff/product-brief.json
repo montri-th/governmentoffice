@@ -2,7 +2,7 @@
  "$schema": "./handoff.schema.json",
  "schemaVersion": "1.5.0",
  "productId": "citymeter-governmentoffice",
- "productVersion": "0.9.14",
+ "productVersion": "0.9.15",
  "updatedOn": "2026-12-31",
  "documentType": "product-brief",
  "datasetCheckedOn": "2026-11-06",
@@ -168,7 +168,7 @@
   "eligibility": "none — totals; ties are never cut (firstAha.ranking)",
   "combined": "Σ focus ÷ the home province’s whole total in the selection (homeValue; a share, numerator and denominator shown)",
   "notDrawn": "no per-area or per-person ratio: personnel recorded is not a density, a daytime population or a service capacity",
-  "ramp": "all 41 samples of the family LUT by rank among the measured nonzero values being read (js/scales.js#buildRamp; owner standing rule “Color scale ขอให้ใช้ 41 scales ตาม LDS เสมอ”); map, legend, labels, rank bars and the district chart read one ramp; the matrix has its own ramp over its cells"
+  "ramp": "all 41 samples of the family LUT by rank among the measured nonzero values being read (js/scales.js#buildRamp; owner standing rule always use all 41 LDS colour samples); map, legend, labels, rank bars and the district chart read one ramp; the matrix has its own ramp over its cells"
  },
  "coverageContract": {
   "covered": "every เขต/อำเภอ of the 77 provinces is in production’s national scope; 925 of 928 hold a government office",
@@ -312,7 +312,7 @@
   ],
   "ai": "Google Search with a question written for the view (0.3.3: /search?q=, answered at the top by Google’s AI Overview, AI Mode one tab away; never udm=50, which Google stops at “Continue with this search?” from another site)",
   "maps": "Google Maps search for the office's place name and its district and province (js/ask.js#mapsPlaceName: สำนักงานเทศบาล… · ที่ว่าการอำเภอ… · ศาลาว่าการเมืองพัทยา · องค์การบริหารส่วนตำบล… · สถานีดับเพลิง… · กศน./โรงเรียน/วัด… where production names the organisation or the area alone; owner 2026-11-06: a bare เทศบาลนครเชียงใหม่ opened the municipality's boundary, not its office); an area or a station: สถานที่ราชการ + the place",
-  "streetView": "with a point: on the street in front of the building being looked at, turned to face it (js/office-building.js#streetViewOf → map_action=pano&viewpoint&heading&pitch; owner 2026-11-06 “streetview ถ้าเลือกแล้วต้องให้หันหน้าเข้าหาอาคารด้วยนะ”); before the building is known, or with no street within 120 m and the point inside it, the point itself; a station’s reference point “ใกล้สถานี”",
+  "streetView": "with a point: on the street in front of the building being looked at, turned to face it (js/office-building.js#streetViewOf → map_action=pano&viewpoint&heading&pitch; owner 2026-11-06 orient Street View toward the selected building); before the building is known, or with no street within 120 m and the point inside it, the point itself; a station’s reference point “ใกล้สถานี”",
   "dataBoundary": "Google’s answers are Google’s: never copied into the data"
  },
  "buildingJoinContract": {
@@ -324,7 +324,7 @@
   "nearest": "the camera’s building of an office is chosen apart (buildingChoiceContract, js/office-building.js#chooseBuilding) — never joined, counted or listed; the building panel still lists only the points inside its outline"
  },
  "buildingChoiceContract": {
-  "owner": "2026-11-06 “ทำไมจุดในภาพถึงเลือกอาคารผิด … อยากให้พี่หาเคสที่ spatial join ผิดให้เจอว่ามีรายการไหนบ้าง มีสาเหตุกี่แบบ แต่ละแบบควรแก้อย่างไรถึงจะดีที่สุด แล้วลงมือปรับแก้ให้เรียบร้อยทั้งหมด” (the Juvenile and Family Court of Ubon Ratchathani, ?office=b86ab4e816: a 104 m² coffee shop at its gate held the pin)",
+  "owner": "2026-11-06 identify all incorrect building joins, group them by cause and fix each group (the Juvenile and Family Court of Ubon Ratchathani, ?office=b86ab4e816: a 104 m² coffee shop at its gate held the pin)",
   "module": "js/office-building.js#chooseBuilding (pure; js/app.js#choiceOf passes the drawn footprints, and the named points of interest and streets of the same OpenFreeMap tiles: js/massing.js#streetsAndNames)",
   "score": {
    "name": "an OpenStreetMap point of interest that can be the office itself (POI_CLASSES: town_hall, office, police, fire_station, prison, school, place_of_worship …; never a bus stop, a shop or a restaurant) named as the office (nameSimilarity ≥ 0.72: abbreviations spelled out, “เเ” = “แ”) within 150 m of the point — or the office’s own name (≥ 0.95) carried by no other office, within 800 m — lends CHOICE.name × exp(−d/15 m) to the buildings at it; distance then counts from the nearer of the point and the named point",
@@ -347,7 +347,7 @@
   "never": "changes a row, a point, a count or a district membership; the building panel lists the points inside an outline only"
  },
  "siteContract": {
-  "owner": "2026-11-06 “ใช้วิธีนี้ และเพิ่มวิธีตาม skill ใหม่เพิ่มเติม osm-area-site-join และ campus-site-join” · “เอาแบบ quick win … แค่ให้ครอบคลุมทั้งประเทศ” · “อนุมัติ ทุกข้อ” (OpenStreetMap frames as a source, ODbL with the credit) · “OK” (rows in a tab of the research sheet) · “OK” (OpenStreetMap-building helper) · “ยังไม่ต้อง … เตรียมเชื่อมไว้ละกัน” (School/Temple later, link prepared)",
+  "owner": "2026-11-06 use the proposed method plus osm-area-site-join and campus-site-join · เริ่มจากงานง่ายที่ทำได้เร็วให้ครอบคลุมทั่วไทย · approved all proposals (OpenStreetMap frames as a source, ODbL with the credit) · approved (rows in a tab of the research sheet) · approved (OpenStreetMap-building helper) · prepare the link but defer integration (School/Temple later, link prepared)",
   "meaning": "the drawn buildings of one office’s compound, grouped for display — never a deed, a parcel, a land area or ownership",
   "data": "data/sites.json (scripts/build-sites.py from the research sheet’s tab 07_SITE_BOUNDARY_CHECK, checked rows only, digest of the sheet’s page recorded): per office key {pts: one interior point per building, n, on, src, b, url?, x?}; 255 sites, 6,757 buildings at release",
   "sources": "boundary_source osm_polygon · osm_polygon+site_layout (never osm_area); building_source cm_v4 · osm_buildings; the points come only from scripts/site-buildings.mjs (the page’s map code), within 600 m of the office’s point",
@@ -367,7 +367,7 @@
   "generator": "js/shell/map-style.js (no hosted style URL)",
   "tiles": "https://tiles.openfreemap.org/planet (OpenMapTiles schema)",
   "palette": "--basemap-* tokens of assets/theme.css; data colours never set there",
-  "water": "light: --basemap-water #CFDDE7 (basemap-only, 1.22:1 from the ground) and the shore line water-shore --basemap-shore #B2C7D6 (1.26:1 from the water), drawn above the district fill and beneath footprints and roads; rivers --basemap-water-line; dark: LDS surface.blueTint #18333E with shore #1F3F4C (owner 2026-11-02 “… ดูเหมือนน้ำมากกว่านี้ … แต่ยัง clean and quiet”)"
+  "water": "light: --basemap-water #CFDDE7 (basemap-only, 1.22:1 from the ground) and the shore line water-shore --basemap-shore #B2C7D6 (1.26:1 from the water), drawn above the district fill and beneath footprints and roads; rivers --basemap-water-line; dark: LDS surface.blueTint #18333E with shore #1F3F4C (owner 2026-11-02 make water easier to recognize without adding visual clutter)"
  },
  "massingContract": {
   "cityTier": "basemap building extrusions, quiet, faded with distance from the focus; OpenFreeMap features replaced by CityMETER buildings are hidden (one hashed match) and their buildings outside the focus come back in a context layer drawn the same way",
@@ -387,7 +387,7 @@
   },
   "fitting": "fitPitched (overview, district): flat fit, then zoom out until every outline vertex is inside the padded viewport, then in while it still fits; pitch ≤ 90 − fov/2 − 3",
   "buildingView": {
-   "owner": "2026-10-29 19:47 “อาคารที่เลือก หรือ on focus ให้แสดงด้วยมุมมอง 2-point perspective เสมอ zoom to fit viewport เสมอด้วย”",
+   "owner": "2026-10-29 19:47 always fit selected or focused buildings to the viewport in two-point perspective",
    "module": "js/shell/camera.js#fitBuilding, twoPointBearing, wallAzimuth, occlusionScore, screenBounds (from CityMETER · Shopping centers); js/app.js#frameFocus",
    "target": "js/app.js#focusTarget — the open building; for an open office with a point the building js/office-building.js#chooseBuilding picks among the drawn buildings within 300 m of the point (800 m once when nothing is drawn within 300 m, or the reach of the office’s own name on the map, buildingChoiceContract); legend “อาคารที่หมุดตก” (the point falls in it), “อาคารตามชื่อบนแผนที่” (its name on the map decided it) or “อาคารใกล้หมุด”; a building that holds no point is framed with the point (one zoom step wider, maxZoom 20) unless it stands more than 200 m from it; a camera choice only, never a join, a count or a located-in claim",
    "bearing": "dominant wall azimuth + 45°, on the diagonal where the drawn focus buildings (massing.obstaclesNear, 400 m) hide least of it, then the one nearest the current bearing",
@@ -408,7 +408,7 @@
   "elevationFreeze": "js/shell/maplibre-guard.js#guardElevationFreeze(map, version), 0.3.2: MapLibre 5.6.2 easeTo/flyTo on terrain without freezeElevation leave map._elevationFreeze on (only a gesture or _finalizeElevation clears it), so the render loop stops clamping the centre to the ground and the framed building drifts (seen 2026-11-02: camera 80.97 m vs ground 62.41 m at Sri Panwa); the guard wraps map._afterEase: when the ease ended (not superseded) and no terrain gesture is running, it clears the freeze and sets the centre elevation to the ground; only for version 5.6.2 (tests/maplibre-guard.test.js)"
  },
  "venueXrayContract": {
-  "owner": "2026-10-29 19:47 “เช็คอย่าให้ 3d building mass ตึกอื่นบังอาคารที่กำลังดูอยู่”",
+  "owner": "2026-10-29 19:47 check that other 3D buildings never obscure the building in focus",
   "module": "js/shell/venue-xray.js#installVenueXray(map, {beforeId, toMercator, colors}) → {update(features, {colors}), setEnabled, hitTest(point), dispose, count, enabled, failed} (from CityMETER · Shopping centers / Luxury Brands)",
   "layer": "venue-xray (custom, renderingMode 3d) before place-quarter (js/shell/map-style.js#VENUE_XRAY_BEFORE): drawn over every building and over road names",
   "input": "the features of the building being looked at (massing.featuresOf(target.refs)) with display_height_m / display_base_m; on terrain the roof is lifted by the ground at the piece centroid (as MapLibre lifts fill-extrusions) and the walls go down to the lowest ground under the outline (0.3.2; a fixed 10 m showed through the slope)",
@@ -745,6 +745,6 @@
   "site": "GitHub Pages from main /root",
   "handoff": "dist/CityMETER-GovernmentOffice-Developer-Handoff.zip (START_HERE.md, RELEASE_RECEIPT.json, evidence/, source/)",
   "liveCheck": "npm run verify:live",
-  "cacheTag": "?v=20261231-r1 on every entry file and, through the import map in index.html, on every ES module; the frame files take the same tag from import.meta.url; the group files take the first 8 hex of their SHA-256; bump it with package.json version (tests/release.test.js); icon fonts inside the stylesheets carry ?v=<first 8 hex of their SHA-256> (tests/icons.test.js)"
+  "cacheTag": "?v=20261231-r5 on every entry file and, through the import map in index.html, on every ES module; the frame files take the same tag from import.meta.url; the group files take the first 8 hex of their SHA-256; bump it with package.json version (tests/release.test.js); icon fonts inside the stylesheets carry ?v=<first 8 hex of their SHA-256> (tests/icons.test.js)"
  }
 }

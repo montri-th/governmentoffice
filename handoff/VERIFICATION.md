@@ -1,10 +1,10 @@
 # CityMETER Government Office 0.4.0 — verification
 
+**Release 0.9.15 (2026-12-31, cache tag `20261231-r5`):** citymeter-shell 0.12.0: how much the page is used is counted in totals, without knowing who; a line under the answer says what is counted and turns it off. No data file changes. This demo's own tests pass.
+
 **Release 0.9.14 (2026-12-31, cache tag `20261231-r1`):** citymeter-shell 0.11.0: a name typed opens what it means, every view has a short link to send, a place can be kept and set beside another, and the market section says its findings as cards with the people who live round a point. No data file changes. This demo's own tests pass.
 
-Release 0.4.0 (cache tag `20261106-r8`), built 2026-11-06. 0.4.0 answers the owner's requests of 2026-11-06 “ใช้วิธีนี้
-และเพิ่มวิธีตาม skill ใหม่เพิ่มเติม osm-area-site-join และ campus-site-join” and “เรียงลำดับแบบฉลาดนะ เอาแบบ quick win … แค่ให้
-ครอบคลุมทั้งประเทศ”, with the decisions “อนุมัติ ทุกข้อ” · “OK” · “OK” · “ยังไม่ต้อง … เตรียมเชื่อมไว้ละกัน”: an office's site —
+Release 0.4.0 (cache tag `20261106-r8`), built 2026-11-06. 0.4.0 answers the owner's requests of 2026-11-06 retain the proposed method; add osm-area-site-join and campus-site-join and a quick, sensible order that covers the whole country, with all proposals approved · prepare the link but defer integration: an office's site —
 every drawn building of its compound — from the research sheet's new tab `07_SITE_BOUNDARY_CHECK` (`data/sites.json`,
 `docs/SITES.md`), shown on the map as one site. 0.3.0 (the building the camera turns to, Street View facing it) and 0.2.0
 (every production point a row) are unchanged; `data/offices.json` and the group files are 0.2.0's byte for byte, so §1

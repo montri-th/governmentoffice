@@ -9,7 +9,7 @@
  *   rows      — baseRows narrowed by the district focus (if any): pins with detail, counters, the table.
  *
  * Group scope (state.group, the หมวด filter): '' (default) = every group — every production point of the Government
- * Officer dataset, as production counts them (release 0.2.0, owner 2026-11-06: “อยากได้ทั้งสี่แสนจุด”); `offices` =
+ * Officer dataset, as production counts them (release 0.2.0, owner 2026-11-06: include all 400,000 points); `offices` =
  * the government offices (ปกครองและท้องถิ่น, ตำรวจ, ดับเพลิง, ศาลและยุติธรรม, ทหาร, ยังไม่ระบุหมวด); or one group. The
  * government offices arrive with data/offices.json, the other places (education, religion and heritage, community)
  * with data/groups/<group>.json; the page loads every file before the first paint (the launch card counts them in).
@@ -171,8 +171,7 @@ const cssVar = (name, fallback = '') => getComputedStyle(document.documentElemen
 const currentBuilding = () => (state.panel.mode === 'building' ? state.buildingSel : null);
 /**
  * A building and an office with a point are looked at in two-point perspective (eye), framed to the free part of the
- * map (the Fitness / Shopping centers building camera, owner 2026-10-29: “อาคารที่เลือก หรือ on focus ให้แสดงด้วยมุมมอง
- * 2-point perspective เสมอ zoom to fit viewport เสมอ”).
+ * map (the Fitness / Shopping centers building camera, owner 2026-10-29: always show selected or focused buildings in 2-point perspective; fit them to the viewport).
  */
 const twoPoint = () => state.panel.mode === 'building' || (state.panel.mode === 'office' && hasPoint(rowById(state.panel.id)));
 const cameraPreset = () => presetFor({view3d: state.view3d, mode: state.panel.mode === 'overview' ? 'overview' : 'detail', twoPoint: twoPoint()});
@@ -876,8 +875,7 @@ function focusTarget() {
 }
 
 /**
- * Street View facing the building being looked at (js/office-building.js#streetViewOf, owner 2026-11-06: “streetview
- * ถ้าเลือกแล้วต้องให้หันหน้าเข้าหาอาคารด้วยนะ”): on the street in front of it, turned to it; null while no building is known.
+ * Street View facing the building being looked at (js/office-building.js#streetViewOf, owner 2026-11-06: orient Street View towards the selected building): on the street in front of it, turned to it; null while no building is known.
  */
 function streetViewTarget(target = focusTarget()) {
   if (target?.site && target.main?.refs?.length) target = {...target, refs: target.main.refs};
@@ -934,7 +932,7 @@ const xrayColors = () => ({fill: cssVar('--map-active-layer', '#347DA8'), stroke
 
 /**
  * Highlight, eye-view scene and x-ray of the building being looked at (after every join or selection change).
- * Owner 2026-10-29: “อย่าให้ 3d building mass ตึกอื่นบังอาคารที่กำลังดูอยู่” — the building is drawn over every
+ * Owner 2026-10-29: prevent other 3D buildings from obscuring the building in focus — the building is drawn over every
  * other building (js/shell/venue-xray.js) and the focus buildings standing in front of it turn see-through
  * (js/massing.js#setScene, SCENE.eye).
  */
@@ -1668,7 +1666,7 @@ function updateSpatialLayers() {
   if (!state.loaded) return;
   state.lit?.update();
   // Terrain mode reads the land at hilly sites — also round a building or office being looked at (owner 2026-11-01:
-  // “อยากให้เห็นอาคารบนภูมิประเทศ”): the building camera and the x-ray stand on the drawn ground (js/shell/camera.js).
+  // show buildings on the terrain): the building camera and the x-ray stand on the drawn ground (js/shell/camera.js).
   state.terrain?.setEnabled(state.view3d && state.budget.terrain);
   const code = $('province').value, u = unit();
   const pm = state.provinceLayers?.update({rows: provinceScopeRows(), selectedCode: code, visible: true, metric: state.metric}) || null;
@@ -2071,7 +2069,7 @@ async function startMap() {
 }
 
 /**
- * The building view is 3D (the Hotel rule of 2026-11-02: “… ต้องแสดง 2-point perspective ของ 3d building mass ทุกกรณี”):
+ * The building view is 3D (the Hotel rule of 2026-11-02: always show 3D building masses in two-point perspective):
  * an office or a building chosen on the flat map turns the map 3D, as the 3D button does (the caller updates the layers
  * and frames the building). Returns true when it switched.
  */
@@ -2084,7 +2082,7 @@ function ensure3d() {
 }
 
 /**
- * A phone's plan view turns 3D where the buildings are (owner 2026-11-11 20:38: “ลอง pan แผนที่ในภูเก็ตอาคาร 3d ไม่แสดงเลย”).
+ * A phone's plan view turns 3D where the buildings are (owner 2026-11-11 20:38: panning across Phuket shows no 3D buildings).
  * Under the open sheet an area or a station is framed flat; the reader who then zoomed to building level saw the
  * buildings from straight above with the 3D button on. Once the map has rested 220 ms after the reader's own move (a
  * move of the page's own that follows a newly opened subject does not count), at
@@ -2127,7 +2125,7 @@ function toggle3d() {
 
 /* ---------- mobile sheet ---------- */
 /**
- * How tall the phone sheet stands (0.7.0, owner 2026-11-11 20:38: “เหลือพื้นที่ให้ดูแผนที่น้อยมาก”): 'peek' for a stay, a
+ * How tall the phone sheet stands (0.7.0, owner 2026-11-11 20:38: too little map space remains visible): 'peek' for a stay, a
  * building, a station or an area — the card's head alone, so the map keeps most of the screen — 'half' for the
  * overview (56 %, as before) and 'full' when the reader opens it. styles.css reads #panel[data-sheet]; the building
  * camera frames again in the strip the sheet leaves (watchFreeBox).

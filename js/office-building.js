@@ -1,9 +1,7 @@
 /**
  * The building of an office: which drawn building the camera turns to, and where Street View stands to face it.
  *
- * Release 0.3.0, owner 2026-11-06 (CityMETER · Government Office): “ทำไมจุดในภาพถึงเลือกอาคารผิด … อยากให้พี่หาเคสที่
- * spatial join ผิดให้เจอ … แต่ละแบบควรแก้อย่างไรถึงจะดีที่สุด แล้วลงมือปรับแก้” and “streetview ถ้าเลือกแล้วต้องให้หันหน้า
- * เข้าหาอาคารด้วยนะ”. Up to 0.2.0 the camera took the drawn building holding the pin, however small — the Juvenile and
+ * Release 0.3.0, owner 2026-11-06 (CityMETER · Government Office): identify incorrect building joins; determine the best solution for each cause and implement the fixes and turn Street View towards the building. Up to 0.2.0 the camera took the drawn building holding the pin, however small — the Juvenile and
  * Family Court of Ubon Ratchathani turned to a 104 m² coffee shop at its gate while the 1,413 m² court stands 45 m
  * behind it — and, when the pin fell in no building, the nearest one. A production point is where a researcher dropped
  * the pin: on the building, at the gate, on the drive, on the lawn, across the road. Measured against the buildings

@@ -20,7 +20,7 @@ Outputs: data/offices.json (the government-office groups + every dictionary + pr
 
 ONE ROW = one production point: a point of 05_PRODUCTION_ROWS (one UUID of the CityMETER production Government Officer
 dataset, government_agency, as production's overlay returns it: 440,005 points in 77 provinces). Release 0.2.0 (owner
-2026-11-06, “อยากได้ทั้งสี่แสนจุด”): every point is its own row, as production counts them — nothing is merged, moved,
+2026-11-06, include all 400,000 points): every point is its own row, as production counts them — nothing is merged, moved,
 split or re-labelled; the key is the first 10 hex digits of the UUID (unique across the dataset, checked).
 
 REPEATED POINTS OF ONE OFFICE (same type, same name — spaces and zero-width characters ignored — same province, chained

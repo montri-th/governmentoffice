@@ -1,11 +1,11 @@
 # Office sites (release 0.4.0)
 
-Owner, 2026-11-06: “ใช้วิธีนี้ และเพิ่มวิธีตาม skill ใหม่เพิ่มเติม osm-area-site-join และ campus-site-join”, then
-“เรียงลำดับแบบฉลาดนะ เอาแบบ quick win เอา low hanging fruit ก่อน แค่ให้ครอบคลุมทั้งประเทศ ถ้าสำคัญน้อย เอายาก ก็ไม่เอาครับ”,
-and on the four open questions of the research round: “อนุมัติ ทุกข้อ” (OpenStreetMap frames as a site source, published
-under the ODbL with the credit, codes `osm_polygon` and `osm_polygon+site_layout`) · “OK” (site rows in a tab of the
-government research sheet) · “OK” (a candidates helper for OpenStreetMap buildings) · “ยังไม่ต้อง เดี๋ยวไว้ไปทำที่ dataset
-โรงเรียน วัด แล้ว เชื่อมกลับมาอีกที เตรียมเชื่อมไว้ละกัน” (no production run for schools and temples now; prepare the link).
+Owner, 2026-11-06: use the proposed method plus osm-area-site-join and campus-site-join, then
+prioritise easy improvements that achieve nationwide coverage; skip difficult low-priority cases,
+and on the four open questions of the research round: all of the proposal (OpenStreetMap frames as a site source, published
+under the ODbL with the credit, codes `osm_polygon` and `osm_polygon+site_layout`) · yes (site rows in a tab of the
+government research sheet) · yes (a candidates helper for OpenStreetMap buildings) · not yet for schools and temples:
+no production run now, prepare the link.
 
 The camera still picks one building per office (`docs/BUILDING_CHOICE.md`). A **site** adds the other buildings of the
 office's compound — the annexes of a district office, the flats of a police station, the wings of a prison, the
@@ -84,7 +84,7 @@ local government; campuses are mapped far better. The court of 0.3.0 (`?office=b
 
 - **Licence.** OpenStreetMap is © OpenStreetMap contributors under the ODbL 1.0. The site groups are a database derived
   from its frames (and from its buildings where the map draws them): `data/sites.json` is offered under the ODbL 1.0
-  (owner approval 2026-11-06, “อนุมัติ ทุกข้อ”), and every view that shows a site carries the credit with a link to
+  (owner approval 2026-11-06, approved all proposals), and every view that shows a site carries the credit with a link to
   https://www.openstreetmap.org/copyright (the panel's “ที่มาและพิกัด” and the provenance line). Not legal advice.
 - **`boundary_source`.** Approved for this dataset: `osm_polygon` (an OpenStreetMap frame) and `osm_polygon+site_layout`
   (a frame checked against the project's own public layout). Never `osm_area`: that code of `campus-site-join` means the
