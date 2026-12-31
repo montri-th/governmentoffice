@@ -3,13 +3,13 @@
 How `data/offices.json` and `data/groups/*.json` are built, what one row and one figure mean, and what the demo never
 claims. Every number below is a snapshot of release 0.2.0 (data built 2026-11-06 from the research sheet as it stood on
 2026-11-06, read cell by cell the same day); the page computes everything from the data at run time, so these are
-fixtures, not constants. Release 0.2.0 (owner 2026-11-06, “อยากได้ทั้งสี่แสนจุด”): every production point is a row and
+fixtures, not constants. Release 0.2.0 (owner 2026-11-06, include all 400,000 points): every production point is a row and
 the page reads every group by default; 0.1.0 read the six government-office groups by default and kept the repeated
 points of one office as one row.
 
 ## วิธีนับ — อ่านตัวเลขในหน้าอย่างไร
 
-หน้าจอไม่มีคำเตือน (กติกาเดียวกับ CityMETER · Hotel ที่เจ้าของตั้งไว้ 1 พ.ย. 2569: “ไม่มี caveats เลย”) ทุกบรรทัดที่มาท้ายหน้ามีลิงก์ “วิธีนับ” มาที่นี่ ขอบเขตของตัวเลขอยู่ตรงนี้ที่เดียว
+หน้าจอไม่มีคำเตือน (กติกาเดียวกับ CityMETER · Hotel ที่เจ้าของตั้งไว้ 1 พ.ย. 2569: งดข้อความเตือนบนจอ) ทุกบรรทัดที่มาท้ายหน้ามีลิงก์ “วิธีนับ” มาที่นี่ ขอบเขตของตัวเลขอยู่ตรงนี้ที่เดียว
 
 - **แห่ง** = หนึ่งจุดของ CityMETER Government Officer (production) — 1 จุด = 1 แห่ง เท่ากับที่ production นับ (440,005 จุดทั่วประเทศ) จุดซ้ำของหน่วยงานเดียวกันก็นับแยกตาม production ชุดข้อมูลเป็นรายชื่อรอยืนยันของทีมวิจัย ยังไม่ได้ตรวจภาคสนามว่าเปิดทำการอยู่ที่จุดนั้น ไม่ใช่ทะเบียนหน่วยงานราชการอย่างเป็นทางการ
 - **หน่วยงานและสถานที่** = ทุกหมวดของชุดข้อมูล (ค่าเริ่มต้นของหน้า) · **หน่วยงาน** = หน่วยงานรัฐ 6 หมวด · **สถานที่** = การศึกษา ศาสนา และชุมชน (ไม่มีบุคลากร)
@@ -252,4 +252,8 @@ python3 -I scripts/build-sites.py --tab <tabs>/07_SITE_BOUNDARY_CHECK.json --she
 - **A name typed.** The list under the search box is made in the browser from the data of this page (`js/find.js`) and from the names of provinces, districts and subdistricts of CityMETER · Administrative Area (`data/market/names.json`). A name written another way, on the other keyboard layout or with a word one or two keys off is still found; a guess stands apart under its own heading. A press opens the view the name means, and nothing in the data changes.
 - **The building of a pin.** While nothing is open, a close view colours the building each point stands in, else the nearest one within 25 m. Footprints are OpenStreetMap, or CityMETER Building V4 where the unit rules say so. It does not confirm that the place occupies that building. CityMETER’s buildings are waited for 2.5 seconds at most; until they come, or when the service does not answer, OpenStreetMap’s are drawn in their place.
 - **People round a point.** About how many people live within a distance of a point comes from CityMETER · Resident: the registered people of November 2026, shared over the buildings that should be homes, in squares of about 180 m. It is an estimate, rounded to two figures. It says nothing about who passes by, who buys, or tenants and workers registered elsewhere.
-- **Kept places.** A place kept with «เก็บ» stays in the reader's own browser. Nothing is sent anywhere.
+- **Kept places.** A place kept with «เก็บ» stays in the reader's own browser; which place it is, is never sent.
+
+## Counting the use of the page (release 0.9.15)
+
+When the page is left, one line of numbers goes to citymeter.pages.dev itself: which page, its language, a small or a wide screen, opened from another page of the site, by a link or by itself, first time, again or often, the seconds it was on screen, and how many times something was opened, found by typing, shared, kept, compared or followed (`js/shell/tally.js` holds the whole list). There is no name of a place in it, no words typed, no address, no code for a reader or a device, and no cookie; nothing ties one line to another. The lines are kept for up to three months, and totals after that. A line under the answer says so and turns it off for that browser; a browser that asks not to be tracked is not counted, and neither is a copy of the page on another site.

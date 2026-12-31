@@ -4,7 +4,7 @@
  * Rows are the points of the production Government Officer dataset as the research sheet “CityMETER Government
  * Office Thailand — รายชื่อรอยืนยัน 2026-11-05” holds them (05_PRODUCTION_ROWS, reconciled with production district
  * by district at build time). One row = one production point, as production counts them (release 0.2.0, owner
- * 2026-11-06: “อยากได้ทั้งสี่แสนจุด”). Nothing here merges, moves or mutates a row.
+ * 2026-11-06: include all 400,000 points). Nothing here merges, moves or mutates a row.
  *
  * Groups: the government-office groups (admin, police, fire, justice, military, unclassified — personnel applies)
  * arrive with data/offices.json; education, religion and community are the other places of the same production
@@ -239,7 +239,7 @@ export function decodeDataset(json, index) {
 export const OSM_CREDIT = Object.freeze({credit: '© OpenStreetMap contributors', url: 'https://www.openstreetmap.org/copyright', licence: 'ODbL-1.0'});
 
 /**
- * Office sites (data/sites.json, docs/SITES.md, owner 2026-11-06 “อนุมัติ ทุกข้อ”): the buildings of an office's
+ * Office sites (data/sites.json, docs/SITES.md, owner 2026-11-06 approved all proposals): the buildings of an office's
  * compound as one interior point each, from the research sheet's site tab (or a site of another CityMETER dataset that
  * names the row, `x` → meta.external); the boundary itself stays in the sheet.
  * → Map(office key → {points, n, on, src, source, buildings, url, via, credit, creditUrl, licence}); fewer than 2

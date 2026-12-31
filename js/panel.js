@@ -5,8 +5,7 @@
  * Actions: select-area · select-office · select-building · select-station · select-province · filter-type ·
  * filter-group · set-metric · back · explore-top · clear-focus · open-charts · open-table · clear-filter · leave-area.
  *
- * Copy (the Hotel rule of 2026-11-01, “เรื่องภาษา ขอที่ กระชับอ่านเข้าใจง่าย ใช้ symbol, logo, icon, charts มาช่วยทำให้
- * text กระชับ … ตรงกับ context ของ ICP ตาม product statement ไม่มี caveats เลย และเป็นธรรมชาติ”): short Thai in the words
+ * Copy (the Hotel rule of 2026-11-01, short words that read easily, with symbols, logos, icons and charts in place of long text, no caveats and natural Thai): short Thai in the words
  * of people who plan services, choose a site or deal with government offices; pictograms and small bar charts carry
  * what a sentence used to; no caveat on screen. Exactness comes from the names themselves — “บุคลากรที่บันทึก”,
  * “ระยะตรง”, a rank “จาก N”, the numerator and denominator of every share (visible, or in the tile's title and

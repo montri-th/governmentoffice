@@ -1,7 +1,6 @@
 /**
- * Office labels near the middle of the view and the hover card (the Hotel rule of 2026-11-01, point 5: “แสดงชื่อหรือ
- * โลโก้ของจุดพวกที่อยู่กลาง ๆ viewport ตามการ pan tilt zoom หรือ mouse hovering”, “เน้นให้แสดง…ที่สำคัญก่อน” and “ใช้
- * symbol, icon แทน text ยาว ๆ โดยเฉพาะป้ายใน map”).
+ * Office labels near the middle of the view and the hover card (the Hotel rule of 2026-11-01, point 5: names or logos for the points near the middle of the view as it moves or under the pointer, the important
+ * ones first, and symbols in place of long text, above all on the map).
  *
  * From LABEL_MIN_ZOOM, the focus rows whose point lies in the central ellipse of the visible map (CENTRE_SHARE of its
  * half-width and half-height) compete for a short label: the group cue, one short name and the personnel pictogram

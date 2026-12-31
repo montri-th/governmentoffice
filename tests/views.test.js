@@ -285,7 +285,7 @@ test('Google actions: public names and points only, https, the question of the v
   assert.deepEqual(acts.map(a => a.id), ['ai', 'maps', 'streetview']);
   assert.ok(acts.every(a => a.href.startsWith('https://www.google.com/')));
   assert.ok(decodeURIComponent(acts[0].href).includes('เทศบาลนครหาดใหญ่ (อำเภอหาดใหญ่ สงขลา) เปิดทำการวันและเวลาไหน'));
-  // Hotel 0.3.3 (owner 2026-11-02 “ทำให้มันตอบทันเลยได้มั้ย”): a plain Google Search, answered at the top by Google's AI
+  // Hotel 0.3.3 (owner 2026-11-02 provide an immediate answer if possible): a plain Google Search, answered at the top by Google's AI
   // Overview — a link straight into AI Mode (udm=50) stops at Google's “Continue with this search?” from another site.
   const views = [acts, contextActions({kind: 'area', area: {place: 'เขตวัฒนา', province: 'กรุงเทพมหานคร'}}),
     contextActions({kind: 'station', station: {name: 'อโศก', lines: ['สุขุมวิท']}}), contextActions({kind: 'type', type: {th: 'สถานีตำรวจ'}}),

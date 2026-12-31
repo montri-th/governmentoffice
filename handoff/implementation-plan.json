@@ -2,7 +2,7 @@
  "$schema": "./handoff.schema.json",
  "schemaVersion": "1.5.0",
  "productId": "citymeter-governmentoffice",
- "productVersion": "0.9.14",
+ "productVersion": "0.9.15",
  "updatedOn": "2026-12-31",
  "documentType": "implementation-plan",
  "architecture": {
@@ -503,7 +503,7 @@
   {
    "id": "B9",
    "item": "Sites of schools and places of worship made in the School and Temple datasets, linked back with go (build-sites.py --external)",
-   "evidence": "owner 2026-11-06 “เดี๋ยวไว้ไปทำที่ dataset โรงเรียน วัด แล้ว เชื่อมกลับมาอีกที”"
+   "evidence": "owner 2026-11-06 handle schools and temples in their own datasets before linking back"
   },
   {
    "id": "B10",

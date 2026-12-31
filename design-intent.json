@@ -1,6 +1,6 @@
 {
  "artifact": "CityMETER Government Office — 3D-first, district-first map of every point of the production Government Officer dataset across Thailand (440,005: government offices and the places of the same dataset), with production's groups and types, the personnel production records at the offices, the nearest public services round a site, recent moves and openings and rail context from the same registry",
- "productVersion": "0.9.14",
+ "productVersion": "0.9.15",
  "updatedOn": "2026-12-31",
  "ldsVersion": "0.9.7",
  "release": "v0.9.7-owner.1",
@@ -19,7 +19,7 @@
  },
  "colors": {
   "applied": "assets/theme.css — foundation pairs, semantic states, map roles, dataState (noData, zero), categorical series 1–10 (landometer-series-10-v8 soft fill + ink), count classes, basemap-only tokens",
-  "analytical": "js/scales.js — count for offices (4ff5c1fb4be71ecd13c48685b38371b528bcd4ce369ce964a75354c2eb4d0980) and li.supply for recorded personnel (scaleVersion 671112f34b878219faf90fb3fd07cc05a919c134d798ff40fbc8ab278273c497); exact 41-sample LUTs; identical HEX on both themes; all 41 samples by rank among the measured nonzero values (buildRamp; owner standing rule “Color scale ขอให้ใช้ 41 scales ตาม LDS เสมอ”), legend with every sample and value ticks; numbers on low-contrast samples on a plate; a district whose offices all have unknown personnel is no_data (hatch) under personnel",
+  "analytical": "js/scales.js — count for offices (4ff5c1fb4be71ecd13c48685b38371b528bcd4ce369ce964a75354c2eb4d0980) and li.supply for recorded personnel (scaleVersion 671112f34b878219faf90fb3fd07cc05a919c134d798ff40fbc8ab278273c497); exact 41-sample LUTs; identical HEX on both themes; all 41 samples by rank among the measured nonzero values (buildRamp; owner standing rule always use all 41 LDS colour samples), legend with every sample and value ticks; numbers on low-contrast samples on a plate; a district whose offices all have unknown personnel is no_data (hatch) under personnel",
   "categorical": "js/cues.js — group id → series (admin 1 circle, police 2 square, fire 3 triangle, justice 4 diamond, military 5 cross, unclassified 9 dash; education 7 hexagon, religion 8 ring, community 10 plus); no star",
   "status": "no status pills: every row is a production point (not field-verified), said once in the provenance clause; a move or an opening is a dated box with the agency's announcement",
   "reportedDifference": "LDS analytical scale records list dark noData #3B4849 / zeroOutline #BAC6C0, while machine.tokens.dataState lists dark #404844 / #93A398; the map follows the EVID-05 treatment (dataState), as in Restaurants and Pharmacy, and the difference stays reported to the owner",
@@ -69,7 +69,7 @@
   "labels": "from zoom 12.5: ≤ 9 (phone 5) labels in the central ellipse ranked by the type's tier, then the personnel percentile; text only — group cue, one short name in the form Thai readers use (อบต. · ทต. · ทม. · ทน. · สภ. · สน. · อำเภอ …), personnel pictogram + count; measured placement off the chrome and the district chips (js/labels.js)",
   "terrain": "terrain mode at hilly sites (zoom ≥ 12.5, 3D, relief ≥ 30 m in view) and round a building or office being looked at: 3D ground × 1.5 + hillshade in basemap tones; the district fill switches off at 12.5 (hard switch, never a fade); buildings, the x-ray and the building camera stand on the drawn ground (js/shell/terrain.js, js/shell/camera.js)",
   "iconFirstText": "district chips carry the measure pictogram, the status is a pin + number, legend items are a symbol + 1–2 words; sentences live in titles and accessible names (owner 2026-11-01)",
-  "water": "light water --basemap-water #CFDDE7 (basemap-only, 1.22:1 from the ground) with the water-shore line --basemap-shore #B2C7D6 above the district fill; dark keeps surface.blueTint #18333E (0.3.4, owner “ใน light theme ทำให้ทะเล/water body ดูเหมือนน้ำมากกว่านี้ … แต่ยัง clean and quiet”); the coast line, district outlines and legend separate the sea from low li.supply classes, never the water hue alone"
+  "water": "light water --basemap-water #CFDDE7 (basemap-only, 1.22:1 from the ground) with the water-shore line --basemap-shore #B2C7D6 above the district fill; dark keeps surface.blueTint #18333E (0.3.4, owner make light-theme water more recognizable while keeping the map clean and subdued); the coast line, district outlines and legend separate the sea from low li.supply classes, never the water hue alone"
  },
  "outboundActions": "js/ask.js — Google Search answered by Google’s AI Overview, AI Mode one tab away (office: opening hours, contact and services, moves and new service points, getting there · district: district office, local government, police, fire and courts, recent moves · station: offices near it · type: how many and where · overview: recent moves and new buildings), Maps and Street View per view, pictograms ai/streetview/maps",
  "copy": "short natural Thai: หน่วยงาน / แห่ง / บุคลากร / หมวด / ประเภท / ต้นสังกัด / ที่ว่าการอำเภอ / ท้องถิ่น / ตำรวจ / ดับเพลิง / ศาล / ย้ายที่ตั้ง / สถานี / เขต·อำเภอ / ระยะตรง / รอบ ๆ; units on every number; one provenance line per panel view"

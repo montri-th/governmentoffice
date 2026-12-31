@@ -7,7 +7,7 @@
  *    top of the results (AI Overview) and its AI Mode tab carries the question on. Never a link straight into AI Mode
  *    (`udm=50`): Google stops one that comes from another site at “Continue with this search?” (Hotel 0.3.3, measured
  *    2026-11-02 for long and short questions, with or without a referrer; a typed address or Google's own AI Mode tab
- *    opens without it). Owner 2026-11-02: “ทำให้มันตอบทันเลยได้มั้ย”;
+ *    opens without it). Owner 2026-11-02: provide an immediate answer if possible;
  *  - Street View — only where the view has a point (the office's production point, or a station's reference point,
  *    which is not an entrance: the label says "ใกล้");
  *  - Google Maps — a search by the office's place name (mapsPlaceName: สำนักงานเทศบาล… · ที่ว่าการอำเภอ… where production
@@ -26,7 +26,7 @@ export const googleAskURL = q => `https://www.google.com/search?q=${enc(q)}`;
 export const mapsSearchURL = q => `https://www.google.com/maps/search/?api=1&query=${enc(q)}`;
 /**
  * Street View at a viewpoint; with `heading` (and `pitch`) the panorama opens turned that way — the building the view
- * looks at (js/office-building.js#streetViewOf, owner 2026-11-06: “streetview ถ้าเลือกแล้วต้องให้หันหน้าเข้าหาอาคารด้วยนะ”).
+ * looks at (js/office-building.js#streetViewOf, owner 2026-11-06: orient Street View toward the selected building).
  */
 export const streetViewURL = (lat, lon, {heading, pitch} = {}) => (Number.isFinite(lat) && Number.isFinite(lon)
   ? `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat.toFixed(6)},${lon.toFixed(6)}${Number.isFinite(heading) ? `&heading=${Math.round(heading)}${Number.isFinite(pitch) ? `&pitch=${Math.round(pitch)}` : ''}` : ''}` : '');
@@ -37,8 +37,7 @@ const join = (...parts) => clean(parts.filter(Boolean).join(' '));
 /*
  * The name Google Maps finds as the office — not the area it serves. Production often names a local government, a
  * district office or a unit by its organisation or its area alone (เทศบาลนครเชียงใหม่, อำเภอเมืองสมุทรปราการ, เมืองพัทยา,
- * ตำบลชัยบาดาล), and Google Maps opens that municipality, district or city as a boundary (owner 2026-11-06: “มันควรจะได้
- * ตรงสำนักงานเทศบาลนครเชียงใหม่ แต่ตอนนี้กลายเป็น ขอบเขตเทศบาลเชียงใหม่ใน google maps”). Measured in Google Maps the same day,
+ * ตำบลชัยบาดาล), and Google Maps opens that municipality, district or city as a boundary (owner 2026-11-06: locate Chiang Mai City Municipality’s office in Google Maps instead of its administrative boundary). Measured in Google Maps the same day,
  * with the district and province after the name: สำนักงานเทศบาลนครเชียงใหม่ · ที่ว่าการอำเภอเมืองสมุทรปราการ · ศาลาว่าการ
  * เมืองพัทยา · สำนักงานเทศบาลตำบลด่านสำโรง · องค์การบริหารส่วนตำบลบางโปรง open the office; เทศบาลนครเชียงใหม่ ·
  * อำเภอเมืองสมุทรปราการ · เมืองพัทยา open the boundary (a viewport at the point does not change that).

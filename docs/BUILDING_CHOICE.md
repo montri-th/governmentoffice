@@ -1,9 +1,7 @@
 # The building of an office (release 0.3.0)
 
-Owner, 2026-11-06, on the Juvenile and Family Court of Ubon Ratchathani (`?office=b86ab4e816`): “ทำไมจุดในภาพถึงเลือก
-อาคารผิด building ที่พี่ join มา กด google streetview แล้วกลายเป็นร้านกาแฟ ไม่ใช่ศาล … อยากให้พี่หาเคสที่ spatial join
-ผิดให้เจอว่ามีรายการไหนบ้าง มีสาเหตุกี่แบบ แต่ละแบบควรแก้อย่างไรถึงจะดีที่สุด แล้วลงมือปรับแก้ให้เรียบร้อยทั้งหมด” and
-“streetview ถ้าเลือกแล้วต้องให้หันหน้าเข้าหาอาคารด้วยนะ”.
+Owner, 2026-11-06, on the Juvenile and Family Court of Ubon Ratchathani (`?office=b86ab4e816`): investigate why Street View shows a café instead of the court; identify all incorrect spatial joins; group them by cause and apply the best fix for each group and
+orient Street View toward the selected building.
 
 Choosing an office opens the two-point camera on one drawn building. Up to 0.2.0 that building was the one the
 production point falls in, however small, else the nearest one (the larger within 10 m of it). This document records
@@ -104,7 +102,7 @@ on the map decided it) or “อาคารใกล้หมุด”. A build
 
 ## 5. Street View
 
-`streetViewOf` (owner: “streetview ถ้าเลือกแล้วต้องให้หันหน้าเข้าหาอาคารด้วยนะ”): the viewpoint is the point of a public
+`streetViewOf` (owner: orient Street View toward the selected building): the viewpoint is the point of a public
 street (trunk … minor at ground level; a service road — a compound's drive or car park, rarely a panorama — a motorway
 or a bridge only when none is near; never a path, a track or a tunnel) within 120 m of the centre of the building being
 looked at where the way from the office's point to the street and on to the building is shortest — the way from the
