@@ -1,0 +1,11 @@
+{
+ "schema": "citymeter-withheld-names/1",
+ "readOn": "2027-01-01",
+ "about": "Labels of this page that a register filled with the name of a private person, or with a telephone number: which fields, the word that stands in the place of such a name, rows a reader found (listed, by id), labels that only look like a person's (keep). scripts/person_names.py holds the rule, scripts/withhold-names.py applies it.",
+ "fields": [
+  {"file": "data/offices.json", "in": "cols", "rows": "columns", "id": "key", "name": "name", "label": "ไม่เผยแพร่ชื่อบุคคล", "listed": {"940fcde79d": true, "6c078b3926": "ที่พักสายตรวจกุดเรือคำ"}},
+  {"file": "data/groups/religion.json", "in": "cols", "rows": "columns", "id": "key", "name": "name", "label": "ไม่เผยแพร่ชื่อบุคคล"}
+ ],
+ "keep": ["ศาลเจ้าจ่งต๋านหง่วนโส่ย (มูลนิธินายตาด นายอรัญ นางเบญญา จินดาพล)"],
+ "bound": [{"file": "data/offices.json", "in": "groups", "of": "file", "bytes": "bytes", "sha256": "sha256"}]
+}

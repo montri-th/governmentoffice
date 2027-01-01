@@ -2,7 +2,7 @@
  "$schema": "./handoff.schema.json",
  "schemaVersion": "1.5.0",
  "productId": "citymeter-governmentoffice",
- "productVersion": "0.9.17",
+ "productVersion": "0.9.18",
  "updatedOn": "2027-01-01",
  "documentType": "product-statement",
  "dataset_id": "research.TH.government_office",

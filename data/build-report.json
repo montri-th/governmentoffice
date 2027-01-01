@@ -48,7 +48,7 @@
  "files": {
   "data/offices.json": {
    "bytes": 3389715,
-   "sha256": "71c9b832d69efcf4f666599f8fe8caa45e667a878fd3963002f68171feff5d61",
+   "sha256": "b3efa5b6053411fd6766155f2a15046252770ea0afaa1f74c69c05375d6b03bf",
    "rows": 20568
   },
   "data/groups/education.json": {
@@ -58,7 +58,7 @@
   },
   "data/groups/religion.json": {
    "bytes": 10541492,
-   "sha256": "0af2ffd7d4cf51ce8fd894f33dfc66df872aaabbdbe26070243753f386cecaca",
+   "sha256": "30201b4620f2a49f9ad307a1fed2b8fa72f0c6a222e5c4609efcb2e2d2def1a1",
    "rows": 111421
   },
   "data/groups/community.json": {
