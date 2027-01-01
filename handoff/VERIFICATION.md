@@ -1,5 +1,7 @@
 # CityMETER Government Office 0.4.0 — verification
 
+**Release 0.9.19 (2027-01-01, cache tag `20270101-r4`):** citymeter-shell 0.15.0. A map that cannot start says why in plain words, a part of the page whose files a site does not hold leaves itself out, the market section says where a register does not reach, and a new block in it lists what opens, grows or closes near the place, each row with its year and the page it was read from. Otherwise this page looks and works as before. This demo's own tests pass.
+
 **Release 0.9.18 (2027-01-01, cache tag `20270101-r3`):** Eight rows of the register of offices and places of worship read “ไม่เผยแพร่ชื่อบุคคล”, and six burial grounds, shrines and a clinic show their name without a private person's. Foundations named after a person keep their registered name. A telephone number is out of the name of one police post. No count or point changes. This demo's own tests pass.
 
 **Release 0.9.17 (2027-01-01, cache tag `20270101-r1`):** citymeter-shell 0.14.0. Where the page is published its register arrives in parts: the whole country at once, with every point to about a kilometre, and the exact point and the sources of a place when a reader looks at its province. A place opens on its exact point as before, and every count, name and link is the same. The line under the answer that says use is counted also names the page of terms of use of the data. This demo's own tests pass.
