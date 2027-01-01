@@ -42,6 +42,7 @@ const count = (one, many) => (el, t) => t.plural(el.previousElementSibling?.text
 
 export default {
   exact: {
+    'ไม่เผยแพร่ชื่อบุคคล': "A person's name, not shown",
     'อาคาร CityMETER Building V4': 'CityMETER Building V4 buildings',
     'กรอบพื้นที่ OpenStreetMap': 'OpenStreetMap outline',
     'บริเวณ': 'Compound',
