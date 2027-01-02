@@ -48,17 +48,17 @@
  "files": {
   "data/offices.json": {
    "bytes": 3389715,
-   "sha256": "b3efa5b6053411fd6766155f2a15046252770ea0afaa1f74c69c05375d6b03bf",
+   "sha256": "7b7539c1b43fc76a75b09c5d2e5aed6fbb9026ebd65bfa75585e329183c61d79",
    "rows": 20568
   },
   "data/groups/education.json": {
    "bytes": 7793814,
-   "sha256": "a750131273c799adcfde8ce2600e787a40457dceb1635475f3ef5194cd4ec1bb",
+   "sha256": "b0f074a4da5243c10b6202a3546ca10b88157458cfc129ba589ea6a95ba31fa9",
    "rows": 75835
   },
   "data/groups/religion.json": {
    "bytes": 10541492,
-   "sha256": "30201b4620f2a49f9ad307a1fed2b8fa72f0c6a222e5c4609efcb2e2d2def1a1",
+   "sha256": "acb7499eff862906b1a5693dec3db0bcbf0fabec5bc6a4bf1b4ee8c8dd67ba6b",
    "rows": 111421
   },
   "data/groups/community.json": {
